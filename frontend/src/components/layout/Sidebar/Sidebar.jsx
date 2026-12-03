@@ -25,7 +25,7 @@ const navItems = [
   { to: '/profile',     icon: User,             label: 'Profile' },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ isMobileOpen = false, onClose }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [theme, setTheme] = useState(storage.getTheme());
@@ -54,12 +54,7 @@ const Sidebar = () => {
     .toUpperCase();
 
   return (
-    <motion.aside
-      className="sidebar"
-      initial={{ x: -20, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
-    >
+    <aside className={`sidebar ${isMobileOpen ? 'sidebar--open' : ''}`}>
       {/* ── Logo ── */}
       <div className="sidebar-logo">
         <div className="sidebar-logo-icon">
@@ -78,6 +73,7 @@ const Sidebar = () => {
             <li key={to} className="sidebar-nav-item">
               <NavLink
                 to={to}
+                onClick={onClose}
                 className={({ isActive }) =>
                   `sidebar-nav-link ${isActive ? 'sidebar-nav-link--active' : ''}`
                 }
@@ -142,7 +138,7 @@ const Sidebar = () => {
           </button>
         </div>
       </div>
-    </motion.aside>
+    </aside>
   );
 };
 

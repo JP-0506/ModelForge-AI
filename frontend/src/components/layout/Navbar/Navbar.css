@@ -3,21 +3,18 @@
    ============================================================ */
 
 .navbar {
-  position: fixed;
-  top: var(--space-4);
-  left: calc(var(--sidebar-width) + var(--space-4) + var(--space-4));
-  right: var(--space-4);
+  position: relative;
+  flex-shrink: 0;
+  margin: var(--space-4) var(--space-4) 0 0;
   height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-border);
+  background: var(--bg-input-solid);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-lg);
+  box-shadow: none;
   padding: 0 var(--space-6);
   z-index: var(--z-sticky);
 }
@@ -164,7 +161,7 @@
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .navbar {
-    left: var(--space-4);
+    margin: var(--space-4) var(--space-4) 0 var(--space-4);
   }
 }
 

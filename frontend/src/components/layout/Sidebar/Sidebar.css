@@ -251,6 +251,7 @@
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .sidebar {
+    z-index: var(--z-overlay);
     transform: translateX(calc(-100% - var(--space-4)));
     transition: transform var(--transition-spring);
   }
