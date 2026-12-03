@@ -4,12 +4,12 @@ class AuthController {
   // Register
   async register(req, res, next) {
     try {
-      const user = await AuthService.register(req.body);
+      const result = await AuthService.register(req.body);
 
       return res.status(201).json({
         success: true,
         message: "User registered successfully.",
-        data: user,
+        data: result,
       });
     } catch (error) {
       next(error);

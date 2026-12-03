@@ -37,8 +37,10 @@ export const AuthProvider = ({ children }) => {
 
   // ── Register ──
   const register = useCallback(async (data) => {
-    const response = await authService.register(data);
-    return response;
+    const { user: registeredUser } = await authService.register(data);
+    setUser(registeredUser);
+    setIsAuthenticated(true);
+    return registeredUser;
   }, []);
 
   // ── Logout ──

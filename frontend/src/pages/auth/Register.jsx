@@ -36,9 +36,7 @@ const Register = () => {
     setIsLoading(true);
     try {
       await registerUser(data);
-      navigate('/login', {
-        state: { message: 'Account created successfully! Please sign in.' },
-      });
+      navigate('/dashboard', { replace: true });
     } catch (err) {
       setServerError(err.message || 'Registration failed. Please try again.');
     } finally {

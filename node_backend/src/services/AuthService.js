@@ -31,15 +31,20 @@ class AuthService {
       password: hashedPassword,
     });
 
+    const token = generateToken(user);
+
     return {
-      _id: user._id,
-      fullName: user.fullName,
-      email: user.email,
-      phone: user.phone,
-      profile_image: user.profile_image,
-      bio: user.bio,
-      created_at: user.created_at,
-      updated_at: user.updated_at,
+      token,
+      user: {
+        _id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        phone: user.phone,
+        profile_image: user.profile_image,
+        bio: user.bio,
+        created_at: user.created_at,
+        updated_at: user.updated_at,
+      },
     };
   }
 

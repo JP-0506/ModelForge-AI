@@ -82,6 +82,16 @@ import api from './api';
 import { AUTH } from '../constants/apiEndpoints';
 import { storage } from '../utils/storage';
 
+const persistAuthSession = ({ token, user }) => {
+  if (token) {
+    storage.setToken(token);
+  }
+  if (user) {
+    storage.setUser(user);
+  }
+  return { token, user };
+};
+
 const authService = {
 
   // ── Register ──
@@ -96,7 +106,7 @@ const authService = {
 
     const response = await api.post(AUTH.REGISTER, payload);
 
-    return response.data.data;
+    return persistAuthSession(response.data.data);
   },
 
   // ── Login ──
@@ -106,12 +116,7 @@ const authService = {
       password,
     });
 
-    const { token, user } = response.data.data;
-
-    storage.setToken(token);
-    storage.setUser(user);
-
-    return { token, user };
+    return persistAuthSession(response.data.data);
   },
 
   // ── Logout ──
