@@ -82,7 +82,9 @@ import api from './api';
 import { AUTH } from '../constants/apiEndpoints';
 import { storage } from '../utils/storage';
 
-const persistAuthSession = ({ token, user }) => {
+const persistAuthSession = (sessionData) => {
+  const token = sessionData?.token;
+  const user = sessionData?.user;
   if (token) {
     storage.setToken(token);
   }
@@ -105,8 +107,17 @@ const authService = {
     };
 
     const response = await api.post(AUTH.REGISTER, payload);
+    const session = persistAuthSession(response.data?.data);
 
-    return persistAuthSession(response.data.data);
+    // Fallback when deployed backend /register returns only user data without JWT
+    if (!session.token || !session.user) {
+      return authService.login({
+        email: formData.email,
+        password: formData.password,
+      });
+    }
+
+    return session;
   },
 
   // ── Login ──

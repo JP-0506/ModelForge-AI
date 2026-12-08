@@ -37,7 +37,10 @@ export const AuthProvider = ({ children }) => {
 
   // ── Register ──
   const register = useCallback(async (data) => {
-    const { user: registeredUser } = await authService.register(data);
+    const { token, user: registeredUser } = await authService.register(data);
+    if (!token || !registeredUser) {
+      throw new Error('Authentication session could not be established after registration.');
+    }
     setUser(registeredUser);
     setIsAuthenticated(true);
     return registeredUser;
