@@ -36,20 +36,22 @@ const DatasetUpdateModal = ({ isOpen, onClose, dataset, onSave, isSaving }) => {
       subtitle="Update the display name for this dataset"
       size="sm"
     >
-      <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
-        <Input
-          label="Dataset Name"
-          type="text"
-          leftIcon={<FileText size={18} strokeWidth={1.5} />}
-          error={errors.dataset_name?.message}
-          disabled={isSaving}
-          {...register('dataset_name', {
-            required: 'Dataset name is required',
-            minLength: { value: 2, message: 'Must be at least 2 characters' },
-          })}
-        />
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+          <Input
+            label="Dataset Name"
+            type="text"
+            leftIcon={<FileText size={18} strokeWidth={1.5} />}
+            error={errors.dataset_name?.message}
+            disabled={isSaving}
+            {...register('dataset_name', {
+              required: 'Dataset name is required',
+              minLength: { value: 2, message: 'Must be at least 2 characters' },
+            })}
+          />
+        </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--space-3)' }}>
+        <div className="modal-footer">
           <Button type="button" variant="ghost" size="md" onClick={handleClose} disabled={isSaving}>
             Cancel
           </Button>

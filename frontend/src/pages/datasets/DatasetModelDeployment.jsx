@@ -4,7 +4,6 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Rocket,
   CheckCircle2,
@@ -18,7 +17,6 @@ import {
   Globe,
   Clock,
   Layers,
-  X,
   Info,
   ChevronDown,
   Trash2,
@@ -27,6 +25,7 @@ import datasetService from '../../services/datasetService';
 import projectService from '../../services/projectService';
 import mlTrainingService from '../../services/mlTrainingService';
 import mlDeploymentService from '../../services/mlDeploymentService';
+import Modal from '../../components/common/Modal/Modal';
 import ConfirmDialog from '../../components/common/ConfirmDialog/ConfirmDialog';
 import './DatasetModelDeployment.css';
 
@@ -677,65 +676,52 @@ const DatasetModelDeployment = () => {
       </div>
 
       {/* ── API Documentation Modal ── */}
-      <AnimatePresence>
-        {showApiModal && (
-          <div className="ds-dep-modal-overlay">
-            <motion.div
-              className="ds-dep-modal"
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                <h3 style={{ margin: 0, fontSize: '18px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Code size={20} style={{ color: '#6366f1' }} /> Prediction API Specification
-                </h3>
-                <button
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)' }}
-                  onClick={() => setShowApiModal(false)}
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div style={{ marginBottom: '16px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>ENDPOINT URL</span>
-                <div className="ds-dep-endpoint-box" style={{ marginTop: '4px' }}>
-                  <span className="ds-dep-http-method">POST</span>
-                  <span>{window.location.origin}{activeDeployment?.endpoint_url || activeEndpointUrl}</span>
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '16px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>HTTP HEADERS</span>
-                <div className="ds-dep-code-preview" style={{ marginTop: '4px' }}>
-                  Content-Type: application/json
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '16px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>SAMPLE REQUEST PAYLOAD</span>
-                <div className="ds-dep-code-preview" style={{ marginTop: '4px' }}>
-                  {sampleRequestJson}
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '20px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>SAMPLE RESPONSE PAYLOAD</span>
-                <div className="ds-dep-code-preview" style={{ marginTop: '4px', color: '#34d399' }}>
-                  {sampleResponseJson}
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button className="ds-dep-btn-primary" onClick={() => setShowApiModal(false)}>
-                  Close Documentation
-                </button>
-              </div>
-            </motion.div>
-          </div>
+      <Modal
+        isOpen={showApiModal}
+        onClose={() => setShowApiModal(false)}
+        title={(
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <Code size={20} style={{ color: '#6366f1' }} /> Prediction API Specification
+          </span>
         )}
-      </AnimatePresence>
+        subtitle="REST endpoint, headers, and sample request/response payloads."
+        size="lg"
+      >
+        <div style={{ marginBottom: '16px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>ENDPOINT URL</span>
+          <div className="ds-dep-endpoint-box" style={{ marginTop: '4px' }}>
+            <span className="ds-dep-http-method">POST</span>
+            <span>{window.location.origin}{activeDeployment?.endpoint_url || activeEndpointUrl}</span>
+          </div>
+        </div>
+
+        <div style={{ marginBottom: '16px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>HTTP HEADERS</span>
+          <div className="ds-dep-code-preview" style={{ marginTop: '4px' }}>
+            Content-Type: application/json
+          </div>
+        </div>
+
+        <div style={{ marginBottom: '16px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>SAMPLE REQUEST PAYLOAD</span>
+          <div className="ds-dep-code-preview" style={{ marginTop: '4px' }}>
+            {sampleRequestJson}
+          </div>
+        </div>
+
+        <div style={{ marginBottom: '16px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>SAMPLE RESPONSE PAYLOAD</span>
+          <div className="ds-dep-code-preview" style={{ marginTop: '4px', color: '#34d399' }}>
+            {sampleResponseJson}
+          </div>
+        </div>
+
+        <div className="modal-footer">
+          <button type="button" className="ds-dep-btn-primary" onClick={() => setShowApiModal(false)}>
+            Close Documentation
+          </button>
+        </div>
+      </Modal>
 
       {/* ── Delete Confirmation Modal ── */}
       <ConfirmDialog

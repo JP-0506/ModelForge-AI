@@ -28,8 +28,8 @@
   height: 44px;
   border-radius: var(--radius-xl);
   padding: 0 var(--space-4);
-  background: var(--bg-input);
-  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-input-solid);
+  border: 1.5px solid var(--border-medium);
   color: var(--text-primary);
   font-family: var(--font-family);
   font-size: var(--font-size-sm);

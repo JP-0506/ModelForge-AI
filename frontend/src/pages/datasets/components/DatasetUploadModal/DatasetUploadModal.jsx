@@ -276,7 +276,7 @@ const DatasetUploadModal = ({ isOpen, onClose, projectId, onSuccess }) => {
         )}
 
         {/* Actions */}
-        <div className="ds-upload-actions">
+        <div className="modal-footer">
           <Button
             type="button"
             variant="ghost"
