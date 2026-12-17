@@ -128,12 +128,17 @@ const Login = () => {
         </form>
 
         {/* Footer */}
-        <p className="auth-switch">
-          Don't have an account?{' '}
-          <Link to="/register" className="auth-switch-link">
-            Create account
+        <div className="auth-footer">
+          <p className="auth-switch">
+            Don't have an account?{' '}
+            <Link to="/register" className="auth-switch-link">
+              Create account
+            </Link>
+          </p>
+          <Link to="/" className="auth-back-home">
+            Back to Home
           </Link>
-        </p>
+        </div>
       </motion.div>
     </div>
   );

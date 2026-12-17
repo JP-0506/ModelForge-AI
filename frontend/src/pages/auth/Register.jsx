@@ -171,12 +171,17 @@ const Register = () => {
         </form>
 
         {/* Footer */}
-        <p className="auth-switch">
-          Already have an account?{' '}
-          <Link to="/login" className="auth-switch-link">
-            Sign in
+        <div className="auth-footer">
+          <p className="auth-switch">
+            Already have an account?{' '}
+            <Link to="/login" className="auth-switch-link">
+              Sign in
+            </Link>
+          </p>
+          <Link to="/" className="auth-back-home">
+            Back to Home
           </Link>
-        </p>
+        </div>
       </motion.div>
     </div>
   );
